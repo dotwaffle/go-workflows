@@ -17,7 +17,7 @@ TEST_FLAGS=-race -count=1 -v
 TEST_SHORT_FLAGS=-short $(TEST_FLAGS)
 
 # Build targets
-.PHONY: all build clean test test-integration test-redis test-mysql test-postgres test-sqlite test-backends lint fmt
+.PHONY: all build clean test test-integration test-redis test-mysql test-postgres test-sqlite test-nats test-backends lint fmt
 
 # Default target
 all: build test lint
@@ -62,8 +62,13 @@ test-monoprocess:
 	@echo "Running monoprocess backend tests..."
 	$(GOTEST) $(TEST_FLAGS) -timeout $(TEST_TIMEOUT) github.com/cschleiden/go-workflows/backend/monoprocess
 
+# Run NATS backend tests
+test-nats:
+	@echo "Running NATS backend tests..."
+	$(GOTEST) $(TEST_FLAGS) -timeout $(TEST_TIMEOUT) github.com/cschleiden/go-workflows/backend/nats
+
 # Run all backend tests
-test-backends: test-redis test-mysql test-postgres test-sqlite test-monoprocess
+test-backends: test-redis test-mysql test-postgres test-sqlite test-monoprocess test-nats
 
 custom-gcl:
 	@echo "Checking if golangci-lint is installed..."
